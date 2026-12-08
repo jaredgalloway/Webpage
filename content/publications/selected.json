@@ -13,9 +13,22 @@
       "role": "Co-first author. Conceptualized and implemented the viral Deep Amino acid Selection Model (DASM) in PyTorch, including its codon-level training objective and parent-child data pipeline, within the open-source netam package.",
       "summary": "Counting mutations on a phylogeny of millions of SARS-CoV-2 genomes estimates their fitness effects, but assumes each site acts alone. Our transformer, trained on the whole tree, separates neutral mutation rates from selection and predicts each mutation's effect from the full spike sequence. It learns large shifts in fitness effects as the virus evolves, and matches deep mutational scanning data better than clade-specific counts or a model that does not separate mutation from selection.",
       "abstract": "A longstanding challenge in evolutionary biology is to determine the fitness effects of mutations, and how they change during evolution. For SARS-CoV-2, millions of naturally evolved viral sequences are available. Bloom and Neher devised a method to estimate the effects of mutations from these sequences. The method counts how many times each mutation occurs on the branches of a phylogenetic tree and compares that count to the count expected under neutral mutation. However, the method assumes that the effect of a mutation at a site does not depend on the sequence at other sites. To estimate shifts in effects, it must divide the tree into clades chosen in advance and make a separate estimate for each clade. Here we train a deep-learning model on the entire SARS-CoV-2 tree. Because the model estimates the effects of mutations as a function of the entire sequence, it has the potential to learn a fitness landscape in which the effect of a mutation at each site depends on the sequence at all other sites. Indeed, the model learns numerous large shifts in fitness effects supported by the underlying mutation counts and in some cases independent experimental data. Further, the model's estimated effects correlate with deep mutational scanning measurements better than those of clade-specific counts models, most notably for recent clades. Against the same measurements, our model also outperforms a recent deep-learning model that does not separate the neutral mutation rate from selection. This result suggests that separating the two helps isolate the fitness effects of mutations. We also demonstrate that, under suitable conditions, the ratio of observed to expected counts in the method of Bloom and Neher is the maximum-likelihood estimate of the selection factor in a context-free version of our model. Overall, we show how deep learning can be used to estimate a shifting fitness landscape from millions of viral sequences.",
+      "figure": {
+        "file": "images/papers/Haddox_2026_dasm.png",
+        "alt": "Summary of approach: a SARS-CoV-2 tree is split into parent-child branches; a neutral mutation model and a deep amino-acid selection model (DASM) predict which mutations appear in the child; a mutation's probability is its neutral rate times its selection factor; heatmaps show estimated fitness effects at spike sites 450-459 for BA.1 and XBB.",
+        "credit": "Figure 1 from Haddox et al. (2026), *bioRxiv*. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+      },
       "links": [
         {
           "label": "Code",
+          "url": "https://github.com/matsengrp/viral-dasm"
+        },
+        {
+          "label": "Pipeline",
+          "url": "https://github.com/matsengrp/mat-pcp"
+        },
+        {
+          "label": "netam",
           "url": "https://github.com/matsengrp/netam"
         }
       ]
