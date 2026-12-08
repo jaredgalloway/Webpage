@@ -26,10 +26,6 @@
         {
           "label": "Pipeline",
           "url": "https://github.com/matsengrp/mat-pcp"
-        },
-        {
-          "label": "netam",
-          "url": "https://github.com/matsengrp/netam"
         }
       ]
     },
