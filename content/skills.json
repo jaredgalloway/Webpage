@@ -13,7 +13,7 @@
   },
   {
     "category": "Machine Learning",
-    "summary": "Transformer models of viral protein evolution (DASM, in PyTorch), joint models of deep mutational scans ([multidms](https://jaredgalloway.com/research/#multidms), in JAX), neural-network global epistasis models (torchdms, in PyTorch), and recurrent networks for recombination-rate estimation ([ReLERNN](https://jaredgalloway.com/research/#relernn), in TensorFlow/Keras).",
+    "summary": "Transformer models of viral protein evolution ([DASM](https://jaredgalloway.com/research/#viral-dasm), in PyTorch), joint models of deep mutational scans ([multidms](https://jaredgalloway.com/research/#multidms), in JAX), neural-network global epistasis models (torchdms, in PyTorch), and recurrent networks for recombination-rate estimation ([ReLERNN](https://jaredgalloway.com/research/#relernn), in TensorFlow/Keras).",
     "items": [
       { "name": "JAX" },
       { "name": "PyTorch" },

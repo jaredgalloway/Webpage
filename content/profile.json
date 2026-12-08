@@ -11,7 +11,7 @@
   "bio": [
     "I build bioinformatics pipelines, machine learning models, and the software that puts them to work on noisy, high-dimensional sequencing data. I hold a B.S. in Computer & Information Science and an M.S. in Biology. Over nine years, I have developed methods in research groups at HHMI, Fred Hutch, and the University of Oregon.",
     "I work across the whole analysis lifecycle, from raw sequencing data to published results. That means building reproducible workflows in Nextflow or Snakemake, fitting models in PyTorch, JAX, or TensorFlow, then validating them on simulated and experimental data. The resulting open-source packages run at scale on HPC clusters.",
-    "That work has contributed to more than 20 publications with 1,800+ citations, in journals including *Cell*, *eLife*, and *Bioinformatics*. Most recently, I built transformer models of natural selection in viral proteins.",
+    "That work has contributed to more than 20 publications with 1,800+ citations, in journals including *Cell*, *eLife*, and *Bioinformatics*. Most recently, I co-led a [transformer model](https://jaredgalloway.com/research/#viral-dasm) that estimates how natural selection on SARS-CoV-2 proteins shifts as the virus evolves.",
     "I left the Matsen Lab in August 2026 and am looking for my next role in bioinformatics or applied machine learning. I take pride in clearly communicating my work and enjoy the discussions that follow."
   ],
   "social": [
