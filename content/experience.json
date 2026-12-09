@@ -10,7 +10,7 @@
     "highlights": [
       {
         "title": "Deep selection models for viral protein evolution",
-        "text": "Conceptualized and implemented a Deep Amino acid Selection Model (DASM) for viral protein evolution. It adapts the lab's transformer framework for separating natural selection from mutation, originally built for B-cell lineages, to viral phylogenies. Built the codon-level training objective and the parent-child data pipeline in PyTorch within the open-source [netam](https://github.com/matsengrp/netam) package. This work is not yet published."
+        "text": "Conceptualized and implemented a Deep Amino acid Selection Model (DASM) for viral protein evolution. It adapts the lab's transformer framework for separating natural selection from mutation, originally built for B-cell lineages, to viral phylogenies. Built the codon-level training objective and the parent-child data pipeline in PyTorch within the open-source [netam](https://github.com/matsengrp/netam) package. Trained on the full SARS-CoV-2 phylogeny, the model learns how the fitness effects of spike mutations shift as the virus evolves, as described in a co-first-author preprint [@Haddox_2026_dasm]."
       },
       {
         "title": "Jointly modeling deep mutational scanning (DMS) datasets",

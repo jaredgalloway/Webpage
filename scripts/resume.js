@@ -59,8 +59,11 @@ ${bullets}
   }).join('\n');
 }
 
+// The page holds this many papers; the selection is sorted newest first.
+const RESUME_MAX_PAPERS = 6;
+
 function renderPublications(publications) {
-  const items = publications.papers.map(p => {
+  const items = publications.papers.slice(0, RESUME_MAX_PAPERS).map(p => {
     const me = p.authors.indexOf('Galloway');
     const shown = me === -1 ? p.authors.slice(0, 3) : p.authors.slice(0, me + 1);
     const authors = shown.map(a => a === 'Galloway' ? '\\textbf{Galloway}' : escapeLaTeX(a)).join(', ') +
