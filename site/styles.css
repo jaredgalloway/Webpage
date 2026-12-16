@@ -93,27 +93,182 @@ img {
   text-underline-offset: 0.3em;
 }
 
+/* Theme toggle: a cartoon wall switch flicked by a gloved finger. Its ink
+   outlines and fixed cream/white fills deliberately break from the flat
+   terminal look; the blue shadow and sleeve tie it back to the palette. */
+
+.site-header .terminal-menu .theme-toggle-item {
+  display: flex;
+  align-items: center;
+}
+
 .theme-toggle {
-  font: inherit;
-  color: var(--secondary-color);
+  --ink: #19191c;
+  --cream: #f2e9d4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  /* The right half of the SVG is empty stage for the hand; let it hang
+     past the nav edge so the plate lines up with the content column. */
+  margin: -4px -26px -4px 0;
   background: none;
-  border: 1px solid var(--secondary-color);
-  padding: 0.25em 0.75em;
-  min-height: 32px;
+  border: 0;
   cursor: pointer;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.theme-toggle:hover {
-  color: var(--font-color);
-  border-color: var(--font-color);
+.switch {
+  display: block;
+  overflow: hidden;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.theme-toggle__label::after {
-  content: "☀️ light";
+.switch__shadow {
+  fill: var(--primary-color);
+  stroke: none;
+  transition: transform 0.15s ease;
 }
 
-[data-theme="light"] .theme-toggle__label::after {
-  content: "🌙 dark";
+.switch__plate {
+  fill: var(--cream);
+}
+
+.switch__screw {
+  fill: var(--cream);
+  stroke-width: 1.4;
+}
+
+.switch__slot {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.switch__lever rect {
+  fill: #fffdf6;
+}
+
+.switch__lever path {
+  stroke-width: 1.4;
+  opacity: 0.3;
+}
+
+.switch__lever {
+  transform: translateY(7px);
+  transition: transform 0.11s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+[data-theme="light"] .switch__lever {
+  transform: translateY(0);
+}
+
+.switch__pilot {
+  fill: #6b665c;
+  stroke: none;
+  transition: fill 0.2s ease;
+}
+
+[data-theme="light"] .switch__pilot {
+  fill: #ffb21e;
+}
+
+.hand {
+  transform: translate(74px, 22px) rotate(4deg);
+  transition: transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.hand__arm {
+  fill: var(--primary-color);
+}
+
+.hand__cuff,
+.hand__glove {
+  fill: #fff;
+}
+
+.hand__crease {
+  fill: none;
+  stroke-width: 1.3;
+}
+
+/* Hover/focus: the finger peeks in from off-frame, ready to flick.
+   Hover only on real pointers, so a tap doesn't leave the hand hanging. */
+@media (hover: hover) {
+  .theme-toggle:hover .hand {
+    transform: translate(52px, 22px) rotate(-6deg);
+  }
+
+  .theme-toggle:hover .switch__shadow {
+    transform: translate(1px, 1px);
+  }
+}
+
+.theme-toggle:focus-visible .hand {
+  transform: translate(52px, 22px) rotate(-6deg);
+}
+
+/* Ring the plate itself rather than the SVG's wider stage. */
+.theme-toggle:focus-visible {
+  outline: none;
+}
+
+.theme-toggle:focus-visible .switch__plate {
+  stroke: var(--primary-color);
+  stroke-width: 3;
+}
+
+/* Click: reach in, flick the lever, pull back out. */
+.theme-toggle.is-flipping-up .hand {
+  animation: flick-up 0.62s both;
+}
+
+.theme-toggle.is-flipping-down .hand {
+  animation: flick-down 0.62s both;
+}
+
+@keyframes flick-up {
+  0% {
+    transform: translate(60px, 30px) rotate(18deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  38% {
+    transform: translate(22px, 25.5px) rotate(22deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  56% {
+    transform: translate(21.5px, 10.5px) rotate(6deg);
+  }
+  68% {
+    transform: translate(22.5px, 11px) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: translate(76px, 6px) rotate(-6deg);
+  }
+}
+
+@keyframes flick-down {
+  0% {
+    transform: translate(60px, 10px) rotate(-18deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  38% {
+    transform: translate(22px, 11.5px) rotate(-22deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  56% {
+    transform: translate(21.5px, 27px) rotate(-6deg);
+  }
+  68% {
+    transform: translate(22.5px, 26.5px) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: translate(76px, 36px) rotate(6deg);
+  }
 }
 
 /* ── Shared headings ────────────────────────────────────────────────── */
@@ -528,6 +683,15 @@ body.terminal .paper__title {
 
   .terminal-prompt::after {
     animation: none;
+  }
+
+  .hand {
+    display: none;
+  }
+
+  .switch__lever,
+  .switch__shadow {
+    transition: none;
   }
 }
 
