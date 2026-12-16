@@ -44,10 +44,12 @@
     var reduce = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    markUsed();
     if (reduce || !toggle) { applyTheme(next); return; }
     if (flipping) return;
     flipping = true;
 
+    toggle.classList.remove('is-hinting');
     var cls = next === 'light' ? 'is-flipping-up' : 'is-flipping-down';
     toggle.classList.add(cls);
     setTimeout(function () { applyTheme(next); }, FLICK_CONTACT_MS);
@@ -57,13 +59,43 @@
     }, 640);
   }
 
+  // Until a visitor has used the switch, the finger demonstrates it once per
+  // session: a short lean-in and double tap a few seconds after load.
+  var HINT_DELAY_MS = 2500;
+  var HINT_MS = 1700;
+
+  function markUsed() {
+    try { localStorage.setItem('switchUsed', '1'); } catch (e) { /* blocked */ }
+  }
+
+  function scheduleHint(toggle) {
+    try {
+      if (localStorage.getItem('switchUsed') ||
+          sessionStorage.getItem('switchHinted')) return;
+      sessionStorage.setItem('switchHinted', '1');
+    } catch (e) { return; }
+    if (window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    setTimeout(function () {
+      if (flipping || toggle.matches(':hover, :focus-visible')) return;
+      toggle.classList.add('is-hinting');
+      setTimeout(function () {
+        toggle.classList.remove('is-hinting');
+      }, HINT_MS);
+    }, HINT_DELAY_MS);
+  }
+
   // ── Init ────────────────────────────────────────────────────────────
 
   initTheme();
 
   document.addEventListener('DOMContentLoaded', function () {
     var themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (themeToggle) {
+      themeToggle.addEventListener('click', toggleTheme);
+      scheduleHint(themeToggle);
+    }
 
   });
 })();

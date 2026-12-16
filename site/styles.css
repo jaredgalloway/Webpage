@@ -204,6 +204,48 @@ img {
   .theme-toggle:hover .switch__shadow {
     transform: translate(1px, 1px);
   }
+
+  /* The lever leans toward its other position, as if about to give. */
+  .theme-toggle:hover .switch__lever {
+    transform: translateY(5px);
+  }
+
+  [data-theme="light"] .theme-toggle:hover .switch__lever {
+    transform: translateY(2px);
+  }
+}
+
+/* Discovery hint: shortly after load, until the switch has been used, the
+   finger leans in and taps twice toward the plate, then leaves. Once per
+   session (see main.js). */
+.theme-toggle.is-hinting .hand {
+  animation: switch-hint 1.7s both;
+}
+
+@keyframes switch-hint {
+  0% {
+    transform: translate(74px, 22px) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  28% {
+    transform: translate(45px, 21px) rotate(-8deg);
+  }
+  36% {
+    transform: translate(41px, 20.5px) rotate(-3deg);
+  }
+  44% {
+    transform: translate(45px, 21px) rotate(-8deg);
+  }
+  52% {
+    transform: translate(41px, 20.5px) rotate(-3deg);
+  }
+  62% {
+    transform: translate(45px, 21px) rotate(-8deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3);
+  }
+  100% {
+    transform: translate(74px, 22px) rotate(4deg);
+  }
 }
 
 .theme-toggle:focus-visible .hand {
